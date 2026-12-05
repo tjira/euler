@@ -1,3 +1,15 @@
+# USAGE ========================================================================================================================================================
+#
+#   make [all]                    Build all solutions (default)
+#   make bin/<lang>-<n>           Build one solution                         (e.g. make bin/c-1)
+#   make run[-<lang>-<n>]         Run all or one solution                    (e.g. make run-c-1)
+#   make test[-<lang>-<n>]        Test all or one solution                   (e.g. make test-c-1)
+#   make benchmark[-<n>|-<l>-<n>] Benchmark all, a problem, or one           (e.g. make benchmark-1, make benchmark-c-1)
+#   make format[-<lang>]          Format all or one language                 (e.g. make format-c)
+#   make nvim[-<l>|-<n>|-<l>-<n>] Open solutions in Neovim                   (e.g. make nvim-c, make nvim-1, make nvim-c-1)
+#   make setup                    Install toolchains (mise, julia, ghc)
+#   make clean                    Remove build artifacts and untracked files
+
 SHELL := $(if $(filter $(OS),Windows_NT),powershell.exe,sh)
 
 .SHELLFLAGS := $(if $(filter $(OS),Windows_NT),-NoProfile -Command,-c)
